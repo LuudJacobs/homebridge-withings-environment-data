@@ -1,4 +1,4 @@
-# Withings Environment Data v1.6.6
+# Withings Environment Data 1.6.8
 
 **This Homebridge plugin has been 100% vibe coded with Claude.**
 
@@ -171,7 +171,6 @@ it once via DevTools:
    passed 2FA". Its name stays stable across logins even though its value
    doesn't.
 
-## License and changelog
+## Links
 
-- [LICENSE](https://github.com/LuudJacobs/homebridge-withings-environment-data/blob/main/LICENSE)
-- [CHANGELOG](https://github.com/LuudJacobs/homebridge-withings-environment-data/blob/main/CHANGELOG.md)
+[License](https://github.com/LuudJacobs/homebridge-withings-environment-data/blob/main/LICENSE) • [Changelog](https://github.com/LuudJacobs/homebridge-withings-environment-data/blob/main/CHANGELOG.md)
