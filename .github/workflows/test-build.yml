@@ -6,8 +6,8 @@
 #
 # ---------------------------------------------------------------------------
 # Fill in before use:
-#   <node-version>   the lowest major in package.json engines.node, quoted,
-#                    e.g. '20' or '22'
+#   <node-version>   '22', quoted. Not the lowest major in package.json
+#                    engines.node: the tools the build runs on need 22
 #   <test-branch>    the branch test builds are cut from, normally: test
 #
 # Everything else is derived at run time: the package name and version come
@@ -89,11 +89,6 @@ jobs:
       - name: Install
         run: npm ci
 
-      # --if-present so the same file works for the plain-JavaScript plugins
-      # that have nothing to compile.
-      - name: Build
-        run: npm run build --if-present
-
       # A version no other build has, so an install on the Pi is never answered
       # out of a cache. It lives in the runner only: --no-git-tag-version means
       # nothing is committed and nothing is tagged.
@@ -108,10 +103,19 @@ jobs:
       # is built from, which is right after a release bump and a version behind
       # during ordinary work; nothing reads the ordering, since every install
       # names the tarball by path.
+      #
+      # Before the build rather than after it: a build can write the version into
+      # what the plugin shows, and a label saying the last release is exactly what
+      # a test build must not say.
       - name: Stamp a version for this run
         run: |
           base=$(node -p "require('./package.json').version")
           npm version "${base%%-*}-test.${{ github.run_number }}" --no-git-tag-version
+
+      # --if-present so the same file works for the plain-JavaScript plugins
+      # that have nothing to compile.
+      - name: Build
+        run: npm run build --if-present
 
       - name: Pack
         id: pack
