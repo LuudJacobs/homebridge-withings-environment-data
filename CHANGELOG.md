@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [1.6.9] - 2026-12-23
+
+### Changed
+- CI: publishing now refuses a version tag that isn't on `main`
+- CI: a test build now gets its version before it is built instead of after
+- Readme: corrected the version in the title and put the links in a section of
+  their own
+
+### Security
+- Updated the transitive dependencies ip-address (10.7.7) and ws (8.23.3) in
+  the lockfile
+
 ## [1.6.8] - 2026-11-04
 
 ### Changed
