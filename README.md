@@ -1,4 +1,4 @@
-# Withings Environment Data 1.6.8
+# Withings Environment Data 1.6.9
 
 **This Homebridge plugin has been 100% vibe coded with Claude.**
 
